@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - EletroLnd</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+    <div class="login-container">
+        <h2>Entrar na sua conta</h2>
+        <input type="email" id="email" placeholder="E-mail" required />
+        <input type="password" id="senha" placeholder="Senha" required />
+        <button id="btnLogin">Entrar</button>
+        <p>Não tem conta? <a href="/register.html">Cadastre-se</a></p>
+    </div>
+
+    <script>
+        const apiBaseUrl = "/api/AuthApi";
+
+        document.getElementById("btnLogin").addEventListener("click", async () => {
+            const email = document.getElementById("email").value.trim();
+            const senha = document.getElementById("senha").value.trim();
+
+            if (!email || !senha) return alert("Preencha todos os campos!");
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/Login`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: email, senhaHash: senha }),
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem("username", data.username);
+                    alert("✅ Login realizado com sucesso!");
+                    window.location.href = "/index.html";
+                } else {
+                    alert("❌ E-mail ou senha inválidos!");
+                }
+            } catch {
+                alert("🚨 Falha ao conectar com a API.");
+            }
+        });
+    </script>
+</body>
+</html>

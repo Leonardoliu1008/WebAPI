@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro - EletroLnd</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+    <div class="login-container">
+        <h2>Cadastro</h2>
+        <input type="text" id="nome" placeholder="Nome completo" />
+        <input type="email" id="email" placeholder="E-mail" />
+        <input type="password" id="senha" placeholder="Senha" />
+        <button id="btnCadastrar">Cadastrar</button>
+        <p>Já tem conta? <a href="/login.html">Entrar</a></p>
+    </div>
+
+    <script>
+        const apiBaseUrl = "/api/AuthApi";
+
+        document.getElementById("btnCadastrar").addEventListener("click", async () => {
+            const nome = document.getElementById("nome").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const senha = document.getElementById("senha").value.trim();
+
+            if (!nome || !email || !senha) return alert("Preencha todos os campos!");
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/Register`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ nome, email, senhaHash: senha }),
+                });
+
+                if (response.ok) {
+                    alert("✅ Cadastro realizado com sucesso!");
+                    window.location.href = "/login.html";
+                } else {
+                    alert("❌ Erro ao cadastrar. Verifique os dados.");
+                }
+            } catch {
+                alert("🚨 Erro ao conectar com a API.");
+            }
+        });
+    </script>
+</body>
+</html>

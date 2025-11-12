@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EletroLnd - Loja</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- ======= HEADER ======= -->
+    <header>
+        <div class="content">
+            <nav>
+                <p class="brand">Eletro<strong>Lnd</strong></p>
+                <ul>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    <button id="btnOpenLogin">Login</button>
+                    <button id="cartButton">🛒 Carrinho (<span id="cartCount">0</span>)</button>
+                </ul>
+            </nav>
+            <div class="header-block">
+                <div class="text">
+                    <h2>Os melhores eletrônicos estão aqui</h2>
+                    <p>
+                        Celulares, notebooks, headsets e mais — tudo o que você precisa
+                        com qualidade e tecnologia.
+                    </p>
+                </div>
+                <img src="Img/Asus ZenBook Pro 14 OLED.png" alt="Notebook" />
+            </div>
+        </div>
+    </header>
+
+    <!-- ======= CATÁLOGO ======= -->
+    <section class="catalogo" id="catalogo">
+        <div class="content">
+            <div class="title-wrapper-catalog">
+                <p>Encontre o produto ideal</p>
+                <h3>Catálogo</h3>
+            </div>
+
+            <div class="filter-card">
+                <input type="text" id="searchInput" class="search-input" placeholder="Busque por modelo, marca..." />
+                <button id="searchButton" class="search-button">Buscar</button>
+            </div>
+
+            <div class="card-wrapper" id="cardContainer"></div>
+        </div>
+    </section>
+
+    <!-- ======= SOBRE ======= -->
+    <section class="sobre" id="sobre">
+        <div class="content">
+            <div class="title-wrapper-about">
+                <p>Conheça nossa loja</p>
+                <h3>Sobre</h3>
+            </div>
+            <div class="about-content">
+                <div class="left">
+                    <img src="Img/Asus ZenBook Pro 14 OLED.png" alt="EletroTech" />
+                </div>
+                <div class="right">
+                    <h3>Paixão por tecnologia</h3>
+                    <p>
+                        Na <strong>EletroLnd</strong>, acreditamos que a tecnologia
+                        transforma vidas. Trabalhamos com as melhores marcas e produtos
+                        eletrônicos do mercado,
+                    </p>
+                    <p>
+                        sempre oferecendo qualidade, confiança e
+                        inovação aos nossos clientes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= RODAPÉ ======= -->
+    <footer id="contato">
+        <div class="main">
+            <div class="content footer-links">
+                <div class="footer-company">
+                    <h4>Empresa</h4>
+                    <h6>Sobre nós</h6>
+                    <h6>Carreiras</h6>
+                    <h6>Blog</h6>
+                </div>
+
+                <div class="footer-social">
+                    <h4>Conecte-se</h4>
+                    <div class="social-icons">
+                        <img src="Img/instagram.png" alt="Instagram" />
+                        <img src="Img/facebook.png" alt="Facebook" />
+                    </div>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Contato</h4>
+                    <h6>+55 17 99999-9999</h6>
+                    <h6>contato@eletrolnd.com.br</h6>
+                </div>
+            </div>
+        </div>
+        <div class="last">© 2025 EletroLnd - Todos os direitos reservados</div>
+    </footer>
+
+
+    <!-- Carrinho lateral -->
+    <aside id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>🛍️ Meu Carrinho</h3>
+            <button id="closeCart">✖</button>
+        </div>
+
+        <ul id="cartItems" class="cart-list"></ul>
+
+        <div class="cart-footer">
+            <p id="cartTotal">Total: R$ 0,00</p>
+            <button id="clearCart">Limpar</button>
+            <button id="checkout">Finalizar Compra</button>
+        </div>
+    </aside>
+
+
+    <script src="js/script.js"></script>
+</body>
+</html>
